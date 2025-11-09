@@ -11,12 +11,9 @@ var app = builder.Build();
 
 string DbFile = Path.Combine(AppContext.BaseDirectory, "Reflection.db");
 
-// === Step 1: Reflection & DB Generation ===
 if (File.Exists(DbFile)) File.Delete(DbFile);
 using var conn = new SqliteConnection($"Data Source={DbFile}");
 conn.Open();
-
-// Create schema
 conn.Execute(@"
 CREATE TABLE Classes (Id INTEGER PRIMARY KEY, Name TEXT, Comment TEXT);
 CREATE TABLE Properties (Id INTEGER PRIMARY KEY, ClassId INTEGER, Name TEXT, Type TEXT);
@@ -50,14 +47,12 @@ foreach (var type in asm.GetTypes().Where(t => t.IsClass))
             new { cid = classId, t = attr.GetType().Name, d = attr.ToString() });
 }
 
-// === Step 2: Fill DB with 20 demo objects ===
 var random = new Random();
 string[] names = { "Alice", "Bob", "Charlie", "David", "Eve", "Frank", "Grace", "Helen", "Ivan", "Julia", "Kevin", "Laura", "Mike", "Nina", "Oscar", "Paul", "Quinn", "Rita", "Sam", "Tina" };
 string[] unis = { "MIT", "Stanford", "Harvard", "Oxford", "Cambridge" };
 string[] subjects = { "Math", "Physics", "CS", "Biology", "History" };
 string[] courses = { "Programming 101", "Databases", "AI Basics", "Networking", "Philosophy" };
 
-// 10 студентов
 for (int i = 0; i < 10; i++)
 {
     var student = new Student
@@ -70,7 +65,6 @@ for (int i = 0; i < 10; i++)
     conn.Execute("INSERT INTO Instances (ClassName, JsonData) VALUES (@c,@j)", new { c = "Student", j = json });
 }
 
-// 5 преподавателей
 for (int i = 0; i < 5; i++)
 {
     var teacher = new Teacher
@@ -83,7 +77,6 @@ for (int i = 0; i < 5; i++)
     conn.Execute("INSERT INTO Instances (ClassName, JsonData) VALUES (@c,@j)", new { c = "Teacher", j = json });
 }
 
-// 5 курсов
 for (int i = 0; i < 5; i++)
 {
     var course = new
@@ -99,7 +92,6 @@ Console.WriteLine("✅ Database filled with 20 demo objects.");
 Console.WriteLine($"📁 Database created: {DbFile}");
 Console.WriteLine("🌐 Starting web server...");
 
-// === Step 3: Web API Endpoints ===
 app.MapGet("/", () => Results.Text("Reflection DB Viewer — open /classes, /properties, /methods, /instances"));
 app.MapGet("/classes", () => conn.Query("SELECT * FROM Classes"));
 app.MapGet("/properties", () => conn.Query("SELECT * FROM Properties"));
