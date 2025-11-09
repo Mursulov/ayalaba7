@@ -1,0 +1,12 @@
+/workspaces/ayalaba7/MyLibrary/bin/Release/net8.0/MyLibrary.deps.json
+/workspaces/ayalaba7/MyLibrary/bin/Release/net8.0/MyLibrary.dll
+/workspaces/ayalaba7/MyLibrary/bin/Release/net8.0/MyLibrary.pdb
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/MyLibrary.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/MyLibrary.AssemblyInfoInputs.cache
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/MyLibrary.AssemblyInfo.cs
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/MyLibrary.csproj.CoreCompileInputs.cache
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/MyLibrary.sourcelink.json
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/MyLibrary.dll
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/refint/MyLibrary.dll
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/MyLibrary.pdb
+/workspaces/ayalaba7/MyLibrary/obj/Release/net8.0/ref/MyLibrary.dll
